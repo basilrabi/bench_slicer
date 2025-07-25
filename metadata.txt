@@ -1,0 +1,19 @@
+[general]
+about=Works on multiple layers have classfied symbology based on an elevation field. This plugin is intended to ease mine planning in QGIS.
+author=Basil Eric C. Rabi
+category=Vector
+deprecated=False
+description=Switch elevation of multiple layers
+email=ericbasil.rabi@gmail.com
+experimental=False
+hasProcessingProvider=no
+homepage=https://github.com/basilrabi/bench_slicer
+icon=icon.png
+name=Bench Slicer
+qgisMinimumVersion=3.44
+repository=https://github.com/basilrabi/bench_slicer
+server=False
+tags=python
+tracker=https://github.com/basilrabi/bench_slicer/issues
+version=0.1
+
