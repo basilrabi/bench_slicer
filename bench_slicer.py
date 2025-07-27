@@ -29,6 +29,7 @@ class BenchSlicer:
             self.translator.load(locale_path)
             QCoreApplication.installTranslator(self.translator)
         self.pluginIsActive = False
+        self.signal_connected = False
         self.toolbar = self.iface.addToolBar(u'BenchSlicer')
         self.toolbar.setObjectName(u'BenchSlicer')
 
@@ -80,7 +81,33 @@ class BenchSlicer:
             parent=self.iface.mainWindow()
         )
 
+    def on_list_update(self, item):
+        """
+        TODO: This is a place holder for now.
+        It will be used to dynamically adjust the steps in the benches.
+        """
+        pass
+
+    def on_elevation_change(self, z):
+        if self.dockwidget.listView.count() > 0:
+            for i in range(self.dockwidget.listView.count()):
+                item = self.dockwidget.listView.item(i)
+                if item.checkState() == Qt.Checked:
+                    for i, cat in enumerate(item.layer.renderer().categories()):
+                        try:
+                            if int(cat.value()) == z:
+                                item.layer.renderer().updateCategoryRenderState(i, True)
+                            else:
+                                item.layer.renderer().updateCategoryRenderState(i, False)
+                        except:
+                            item.layer.renderer().updateCategoryRenderState(i, False)
+                    item.layer.triggerRepaint()
+
     def onClosePlugin(self):
+        if self.signal_connected:
+            self.dockwidget.listView.itemChanged.disconnect(self.on_list_update)
+            self.dockwidget.spinBox.valueChanged.disconnect(self.on_elevation_change)
+            self.signal_connected = False
         self.dockwidget.closingPlugin.disconnect(self.onClosePlugin)
         self.pluginIsActive = False
 
@@ -100,6 +127,11 @@ class BenchSlicer:
             self.dockwidget.closingPlugin.connect(self.onClosePlugin)
             self.iface.addDockWidget(Qt.LeftDockWidgetArea, self.dockwidget)
             self.dockwidget.show()
+
+        if not self.signal_connected:
+            self.dockwidget.listView.itemChanged.connect(self.on_list_update)
+            self.dockwidget.spinBox.valueChanged.connect(self.on_elevation_change)
+            self.signal_connected = True
 
         self.dockwidget.listView.clear()
         for layer in self.iface.mapCanvas().layers():
