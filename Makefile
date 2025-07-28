@@ -36,7 +36,7 @@ deploy: compile
 derase:
 	rm -Rf $(PLUGINDIR)
 
-zip: deploy dclean
+zip: deploy
 	rm -f $(PLUGINNAME).zip
 	cd $(PLUGINDIR); cd ..; zip -9r $(CURDIR)/$(PLUGINNAME).zip $(PLUGINNAME)
 
