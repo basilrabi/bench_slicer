@@ -92,7 +92,7 @@ class BenchSlicer:
         if self.dockwidget.listView.count() > 0:
             for i in range(self.dockwidget.listView.count()):
                 item = self.dockwidget.listView.item(i)
-                if item.checkState() == Qt.Checked:
+                if item.checkState() == Qt.CheckState.Checked:
                     for i, cat in enumerate(item.layer.renderer().categories()):
                         try:
                             if int(cat.value()) == z:
@@ -125,7 +125,7 @@ class BenchSlicer:
             if self.dockwidget == None:
                 self.dockwidget = BenchSlicerDockWidget()
             self.dockwidget.closingPlugin.connect(self.onClosePlugin)
-            self.iface.addDockWidget(Qt.LeftDockWidgetArea, self.dockwidget)
+            self.iface.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.dockwidget)
             self.dockwidget.show()
 
         if not self.signal_connected:
@@ -135,7 +135,7 @@ class BenchSlicer:
 
         self.dockwidget.listView.clear()
         for layer in self.iface.mapCanvas().layers():
-            if layer.type() == QgsMapLayer.VectorLayer:
+            if layer.type() == QgsMapLayer.LayerType.VectorLayer:
                 if isinstance(layer.renderer(), QgsCategorizedSymbolRenderer):
                     self.dockwidget.listView.addItem(LayerItem(layer))
 

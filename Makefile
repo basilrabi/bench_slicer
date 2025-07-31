@@ -23,7 +23,7 @@ default:
 compile: $(COMPILED_RESOURCE_FILES)
 
 %.py : %.qrc $(RESOURCES_SRC)
-	pyrcc5 -o $*.py  $<
+	pyside6-rcc -o $*.py  $<
 
 deploy: compile
 	@echo "Installing plugin..."

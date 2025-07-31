@@ -13,6 +13,7 @@ name=Bench Slicer
 qgisMinimumVersion=3.44
 repository=https://github.com/basilrabi/bench_slicer
 server=False
+supportsQt6=True
 tags=python
 tracker=https://github.com/basilrabi/bench_slicer/issues
 version=0.1
